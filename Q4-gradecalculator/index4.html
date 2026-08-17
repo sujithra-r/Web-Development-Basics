@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Grade Calculator | KPR Institute of Engineering and Technology</title>
+<link rel="stylesheet" href="style4.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="app-header">
+    <h1>Student Grade Calculator</h1>
+    <p>Enter marks for 5 subjects (out of 100) to see the Total, Average, Grade, and Pass/Fail status.</p>
+  </header>
+
+  <main class="card">
+    <form id="gradeForm">
+      <div class="subject-grid" id="subjectGrid">
+        <!-- 5 subject input fields generated below -->
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" onclick="calculateGrade()">Calculate</button>
+        <button type="reset" class="btn btn-ghost" onclick="clearResult()">Clear</button>
+      </div>
+    </form>
+
+    <section id="result" class="result" aria-live="polite"></section>
+  </main>
+
+  <footer class="page-footer">
+    <p>U21CS501 – Web Technology · Assignment I, Question 4</p>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

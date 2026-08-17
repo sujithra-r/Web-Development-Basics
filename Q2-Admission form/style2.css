@@ -1,0 +1,191 @@
+:root {
+  --navy: #1d3557;
+  --navy-light: #e8eef5;
+  --gold: #c9973a;
+  --ink: #24303d;
+  --paper: #f4f6f9;
+  --line: #d7dde6;
+  --error: #b3452c;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.page { max-width: 780px; margin: 0 auto; padding: 32px 20px 60px; }
+
+/* ===== Letterhead ===== */
+.letterhead {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--navy);
+  color: #fff;
+  padding: 22px 28px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.crest {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold; font-size: 14px;
+  flex-shrink: 0;
+}
+.letterhead-text h1 { margin: 0; font-size: 19px; }
+.letterhead-text p { margin: 4px 0 0; font-size: 13px; color: #cfd9e6; }
+
+/* ===== Intro / video (media element) ===== */
+.intro {
+  background: #fff;
+  padding: 24px 28px;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+.intro h2 { margin-top: 0; color: var(--navy); }
+.intro-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-top: 10px;
+  display: block;
+}
+
+/* ===== Form container ===== */
+.admission-form {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 30px 28px 34px;
+}
+.form-title {
+  color: var(--navy);
+  border-bottom: 3px solid var(--gold);
+  display: inline-block;
+  padding-bottom: 6px;
+  margin-bottom: 24px;
+}
+
+/* ===== Fieldsets — demonstrates the BOX MODEL clearly:
+   each fieldset has padding (inside), a border, and margin (outside spacing) ===== */
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 22px;      /* padding: space between border and content */
+  margin: 0 0 24px 0;      /* margin: space outside the border */
+}
+legend {
+  padding: 0 8px;          /* padding on an inline element */
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* ===== Field layout ===== */
+.field { margin-bottom: 16px; }
+.field:last-child { margin-bottom: 0; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.req { color: var(--error); }
+
+/* ===== Inputs — CSS3 attribute + pseudo-class selectors ===== */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;      /* box model: padding inside the input's border */
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px var(--navy-light);
+}
+
+/* :invalid pseudo-class — highlights unmet required/pattern fields once touched */
+input:required:invalid:not(:placeholder-shown) {
+  border-color: var(--error);
+}
+
+textarea { resize: vertical; }
+
+.radio-group, .checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.radio-group label, .checkbox-group label {
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+input[type="range"] { width: 70%; vertical-align: middle; }
+.range-label { font-size: 13px; margin-left: 10px; color: var(--navy); font-weight: 600; }
+
+/* ===== Buttons ===== */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+.btn {
+  padding: 11px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.15s, background 0.2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: #14263f; }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { background: var(--navy-light); }
+
+.page-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #7a8494;
+  margin-top: 24px;
+}
+
+/* ===== RESPONSIVE — collapses two-column layout on small screens ===== */
+@media (max-width: 640px) {
+  .letterhead { flex-direction: column; text-align: center; }
+  .field-row { grid-template-columns: 1fr; }
+  .form-actions { flex-direction: column-reverse; }
+  .btn { width: 100%; }
+}

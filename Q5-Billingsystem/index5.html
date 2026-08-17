@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supermarket Billing System | KPR Institute of Engineering and Technology</title>
+<link rel="stylesheet" href="style5.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="app-header">
+    <h1>Supermarket Billing System</h1>
+    <p>Enter quantity and unit price for 3 products. A 10% discount is applied automatically if the total exceeds ₹2000.</p>
+  </header>
+
+  <main class="card">
+    <form id="billForm">
+      <div class="product-grid" id="productGrid">
+        <!-- 3 product rows generated below -->
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" onclick="calculateBill()">Generate Bill</button>
+        <button type="reset" class="btn btn-ghost" onclick="clearBill()">Clear</button>
+      </div>
+    </form>
+
+    <section id="bill" class="bill" aria-live="polite"></section>
+  </main>
+
+  <footer class="page-footer">
+    <p>U21CS501 – Web Technology · Assignment I, Question 5</p>
+  </footer>
+
+</div>
+
+<script src="script2.js"></script>
+</body>
+</html>

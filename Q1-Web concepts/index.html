@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding the Web | KPR Institute of Engineering and Technology</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="eyebrow">A Foundation Guide</span>
+      <h1>How the Web Actually Works</h1>
+      <p class="subtitle">Prepared for the management of a newly established institution, before their official website goes live.</p>
+    </div>
+  </header>
+
+  <!-- ================= NAV ================= -->
+  <nav class="toc">
+    <a href="#internet">Internet</a>
+    <a href="#network">Networks</a>
+    <a href="#url">URL</a>
+    <a href="#domain">Domain</a>
+    <a href="#browser-server">Browsers &amp; Servers</a>
+    <a href="#working">How a Website Works</a>
+    <a href="#scripting">Client vs Server Scripting</a>
+  </nav>
+
+  <main>
+
+    <!-- ================= 1. INTERNET OVERVIEW ================= -->
+    <section id="internet" class="topic">
+      <span class="topic-num">01</span>
+      <h2>Internet Overview</h2>
+      <p>
+        The <strong>Internet</strong> is a vast, global network of interconnected computers that communicate using a
+        common set of rules called protocols. It is not owned by any single organisation — instead, it is a
+        cooperative network of networks, spanning homes, colleges, businesses, and governments across the world.
+      </p>
+      <p>
+        Through the Internet, devices exchange data in the form of small units called <strong>packets</strong>. Every
+        connected device is a small part of a much larger system that allows email, video calls, file sharing, and
+        of course, the World Wide Web, to function.
+      </p>
+
+      <!-- diagram: internet as network of networks -->
+      <figure class="diagram">
+        <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="internetDiagramTitle">
+          <title id="internetDiagramTitle">Diagram showing the Internet as a network of connected networks</title>
+          <circle cx="350" cy="110" r="26" fill="#2f5233" />
+          <text x="350" y="115" text-anchor="middle" fill="#fff" font-size="11" font-family="Arial">Internet</text>
+
+          <g font-family="Arial" font-size="10" fill="#1f2d24">
+            <circle cx="120" cy="40" r="34" fill="#e7efe5" stroke="#2f5233" stroke-width="2"/>
+            <text x="120" y="35" text-anchor="middle">College</text>
+            <text x="120" y="48" text-anchor="middle">Network</text>
+
+            <circle cx="580" cy="40" r="34" fill="#e7efe5" stroke="#2f5233" stroke-width="2"/>
+            <text x="580" y="35" text-anchor="middle">Home</text>
+            <text x="580" y="48" text-anchor="middle">Network</text>
+
+            <circle cx="120" cy="180" r="34" fill="#e7efe5" stroke="#2f5233" stroke-width="2"/>
+            <text x="120" y="175" text-anchor="middle">Business</text>
+            <text x="120" y="188" text-anchor="middle">Network</text>
+
+            <circle cx="580" cy="180" r="34" fill="#e7efe5" stroke="#2f5233" stroke-width="2"/>
+            <text x="580" y="175" text-anchor="middle">Govt.</text>
+            <text x="580" y="188" text-anchor="middle">Network</text>
+          </g>
+
+          <g stroke="#8fae86" stroke-width="2">
+            <line x1="150" y1="55" x2="328" y2="98"/>
+            <line x1="550" y1="55" x2="372" y2="98"/>
+            <line x1="150" y1="165" x2="328" y2="122"/>
+            <line x1="550" y1="165" x2="372" y2="122"/>
+          </g>
+        </svg>
+        <figcaption>The Internet connects many independent networks into one global system.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ================= 2. NETWORK CONCEPTS ================= -->
+    <section id="network" class="topic">
+      <span class="topic-num">02</span>
+      <h2>Fundamental Computer Network Concepts</h2>
+      <p>A computer network is a group of devices connected together to share data and resources. A few core ideas make this possible:</p>
+      <ul class="concept-list">
+        <li><strong>Node:</strong> any device on the network — a computer, printer, or server.</li>
+        <li><strong>IP Address:</strong> a unique numeric label (e.g., <code>192.168.1.10</code>) that identifies a device on a network.</li>
+        <li><strong>Protocol:</strong> an agreed set of rules for communication, such as <code>TCP/IP</code> and <code>HTTP</code>.</li>
+        <li><strong>Bandwidth:</strong> the amount of data that can be transferred in a given time.</li>
+        <li><strong>LAN / WAN:</strong> a Local Area Network covers a small area (like a campus); a Wide Area Network spans cities or countries — the Internet is the largest WAN.</li>
+      </ul>
+    </section>
+
+    <!-- ================= 3. URL ================= -->
+    <section id="url" class="topic">
+      <span class="topic-num">03</span>
+      <h2>URL and its Structure</h2>
+      <p>
+        A <strong>URL</strong> (Uniform Resource Locator) is the address used to locate a resource on the web.
+        Every part of a URL has a specific job:
+      </p>
+
+      <figure class="diagram url-diagram">
+        <svg viewBox="0 0 700 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="urlDiagramTitle">
+          <title id="urlDiagramTitle">Breakdown of a URL into its parts</title>
+          <text x="10" y="45" font-family="Consolas, monospace" font-size="20" fill="#1f2d24">https://www.kpriet.ac.in/admissions?year=2026</text>
+
+          <g font-family="Arial" font-size="11" fill="#2f5233">
+            <line x1="20" y1="55" x2="20" y2="75" stroke="#c96f4a" stroke-width="2"/>
+            <text x="20" y="90">Protocol</text>
+
+            <line x1="80" y1="55" x2="80" y2="95" stroke="#c96f4a" stroke-width="2"/>
+            <text x="55" y="110">Subdomain</text>
+
+            <line x1="200" y1="55" x2="200" y2="75" stroke="#c96f4a" stroke-width="2"/>
+            <text x="165" y="90">Domain + TLD</text>
+
+            <line x1="330" y1="55" x2="330" y2="95" stroke="#c96f4a" stroke-width="2"/>
+            <text x="300" y="110">Path</text>
+
+            <line x1="430" y1="55" x2="430" y2="75" stroke="#c96f4a" stroke-width="2"/>
+            <text x="400" y="90">Query String</text>
+          </g>
+        </svg>
+      </figure>
+
+      <table class="url-table">
+        <thead>
+          <tr><th>Part</th><th>Example</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Protocol</td><td><code>https://</code></td><td>The rule used to fetch the resource securely</td></tr>
+          <tr><td>Subdomain</td><td><code>www</code></td><td>A named section of the main domain</td></tr>
+          <tr><td>Domain + TLD</td><td><code>kpriet.ac.in</code></td><td>The website's registered name and category</td></tr>
+          <tr><td>Path</td><td><code>/admissions</code></td><td>The specific page or resource requested</td></tr>
+          <tr><td>Query String</td><td><code>?year=2026</code></td><td>Extra parameters sent to the server</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= 4. DOMAIN NAME ================= -->
+    <section id="domain" class="topic">
+      <span class="topic-num">04</span>
+      <h2>Domain Name</h2>
+      <p>
+        A <strong>domain name</strong> is a human-readable address (like <code>kpriet.ac.in</code>) that stands in
+        for a numeric IP address, which computers use to find each other. The <strong>Domain Name System (DNS)</strong>
+        acts like a phone book, translating domain names into IP addresses automatically whenever you visit a site.
+      </p>
+      <p>
+        A domain name usually has two parts: the <strong>name</strong> itself (e.g., <code>kpriet</code>) and the
+        <strong>Top-Level Domain</strong> or TLD (e.g., <code>.ac.in</code> for academic institutions in India,
+        or <code>.com</code>, <code>.org</code>, <code>.edu</code> elsewhere).
+      </p>
+    </section>
+
+    <!-- ================= 5. BROWSER/SERVER ================= -->
+    <section id="browser-server" class="topic">
+      <span class="topic-num">05</span>
+      <h2>Web Browsers and Web Servers</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>Web Browser</h3>
+          <p>Software installed on a user's device (Chrome, Firefox, Edge) that requests web pages and renders their HTML, CSS, and JavaScript into a visual page the user can interact with.</p>
+        </div>
+        <div class="card">
+          <h3>Web Server</h3>
+          <p>A remote computer that stores website files and "serves" them to browsers on request, typically running software like Apache or Nginx, listening on the HTTP/HTTPS protocol.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. WORKING PRINCIPLE ================= -->
+    <section id="working" class="topic">
+      <span class="topic-num">06</span>
+      <h2>Working Principle of a Website</h2>
+      <p>Every time a page is visited, a simple request–response cycle takes place between the browser and the server:</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="reqResTitle">
+          <title id="reqResTitle">Request and response cycle between browser and server</title>
+          <rect x="20" y="60" width="140" height="60" rx="10" fill="#e7efe5" stroke="#2f5233" stroke-width="2"/>
+          <text x="90" y="95" text-anchor="middle" font-family="Arial" font-size="13" fill="#1f2d24">Browser</text>
+
+          <rect x="540" y="60" width="140" height="60" rx="10" fill="#e7efe5" stroke="#2f5233" stroke-width="2"/>
+          <text x="610" y="95" text-anchor="middle" font-family="Arial" font-size="13" fill="#1f2d24">Web Server</text>
+
+          <line x1="165" y1="75" x2="535" y2="75" stroke="#c96f4a" stroke-width="2" marker-end="url(#arrow1)"/>
+          <text x="350" y="65" text-anchor="middle" font-family="Arial" font-size="11" fill="#c96f4a">1. HTTP Request (URL typed / link clicked)</text>
+
+          <line x1="535" y1="105" x2="165" y2="105" stroke="#2f5233" stroke-width="2" marker-end="url(#arrow2)"/>
+          <text x="350" y="128" text-anchor="middle" font-family="Arial" font-size="11" fill="#2f5233">2. HTTP Response (HTML/CSS/JS/data)</text>
+
+          <defs>
+            <marker id="arrow1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#c96f4a"/>
+            </marker>
+            <marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#2f5233"/>
+            </marker>
+          </defs>
+        </svg>
+      </figure>
+
+      <ol class="steps">
+        <li>The user types a URL or clicks a link in the browser.</li>
+        <li>The browser asks DNS to resolve the domain name into an IP address.</li>
+        <li>The browser sends an HTTP/HTTPS request to the web server at that IP address.</li>
+        <li>The server processes the request and sends back HTML, CSS, JavaScript, and any data.</li>
+        <li>The browser renders the received files into the visual page the user sees.</li>
+      </ol>
+    </section>
+
+    <!-- ================= 7. CLIENT VS SERVER SCRIPTING ================= -->
+    <section id="scripting" class="topic">
+      <span class="topic-num">07</span>
+      <h2>Client-side vs Server-side Scripting</h2>
+      <table class="compare-table">
+        <thead>
+          <tr><th></th><th>Client-side Scripting</th><th>Server-side Scripting</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Runs on</td><td>The user's browser</td><td>The web server</td></tr>
+          <tr><td>Languages</td><td>HTML, CSS, JavaScript</td><td>PHP, Node.js, Python, Java</td></tr>
+          <tr><td>Visible to user?</td><td>Yes — code is downloaded to the browser</td><td>No — only the output is sent</td></tr>
+          <tr><td>Used for</td><td>Interactivity, form validation, animations</td><td>Database access, authentication, business logic</td></tr>
+          <tr><td>Speed</td><td>Fast — no server round-trip needed</td><td>Depends on server load and network</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Prepared for U21CS501 — Web Technology · Assignment I, Question 1</p>
+  </footer>
+
+</body>
+</html>
